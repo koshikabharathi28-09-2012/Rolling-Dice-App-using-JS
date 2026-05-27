@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+        <title>Dice Roller</title>
+        <style>
+            body {
+                text-align: center;
+                font-family: Helvetica, sans-serif;
+            }
+
+            #dice {
+                font-size: 300px;
+                width:320px;
+                height:300px;
+                margin: 50px auto;
+
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                border: 3px solid #333;
+                border-radius: 20px;
+                background: rgb(170, 170, 219);
+
+                cursor: pointer;
+            }
+
+            #dice.hover {
+                background: rgb(148, 185, 148);
+            }
+        </style>
+</head>
+
+<body>
+
+    <h2>Click on the dice...</h2>
+    <div id="dice" onclick="stopstart ()"></div>
+
+    <script>
+        var dice;
+        // dice emoji codes
+        var dices = ['&#9856', '&#9857', '&#9858', '&#9859', '&#9860', '&#9861' ] ;
+        var stopped = true;
+        var t;
+        //change dice face
+        function change() {
+            var random = Math.floor(Math.random() * 6);
+            dice.innerHTML = dices[random];
+        }
+        //start or stop dice rolling
+        function stopstart() {
+            if (stopped) {
+                stopped = false;
+                t = setInterval(change, 100);
+            }
+            else {
+                clearInterval(t);
+                stopped = true;
+            }
+        }
+        //run when page loads
+        window.onload = function () {
+            dice = document.getElementById("dice");
+            stopstart();
+        }
+        </script>
+</body>
+</html>
